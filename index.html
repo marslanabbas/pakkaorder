@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PakkaOrder — Free WhatsApp order form for COD sellers</title>
+  <meta name="description" content="Make a free order link for your Instagram bio. Customers pick items, enter full address and a valid number, and the complete order arrives on your WhatsApp. For Pakistani COD sellers. No signup.">
+  <meta property="og:title" content="PakkaOrder — ek link, poora order, seedha WhatsApp par">
+  <meta property="og:description" content="Customer khud poora address aur sahi number bhare. Free order form link, no signup.">
+  <meta name="theme-color" content="#0f7a4a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f7a4a'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Seller: make your order link -->
+  <div id="builder">
+    <header class="top">
+      <a class="brand" href="./"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Pakka<b>Order</b></span></a>
+      <a class="btn ghost sm" href="https://marslanabbas.github.io/sellersathi/">More free seller tools</a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-in">
+        <p class="eyebrow">Free for COD sellers · no signup</p>
+        <h1>Ek link. Poora order.<br><span>Seedha WhatsApp par.</span></h1>
+        <p class="lede">Stop asking every customer for their address again and again. Make an order link for your Instagram bio. Customers pick items and enter their full address and a valid number. The complete order, already totalled, arrives on your WhatsApp.</p>
+        <ol class="steps">
+          <li><b>1</b><span>Shop details bharein</span></li>
+          <li><b>2</b><span>Link bio mein lagayein</span></li>
+          <li><b>3</b><span>Pakka order WhatsApp par</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <main class="work">
+      <section class="panel setup" aria-labelledby="setup-h">
+        <div class="panel-head">
+          <h2 id="setup-h">Aap ki shop</h2>
+          <div class="row-tight">
+            <button type="button" class="btn ghost sm" id="example">Fill example</button>
+            <button type="button" class="btn ghost sm" id="clear">Clear</button>
+          </div>
+        </div>
+        <form id="shopForm" autocomplete="off" novalidate>
+          <div class="group">
+            <h3><span class="num">1</span>Shop</h3>
+            <label>Shop name<input name="name" maxlength="40" placeholder="Zara Closet"></label>
+            <p class="err" data-err="name"></p>
+            <label>One line about your shop <span class="opt">optional</span><input name="tagline" maxlength="80" placeholder="Lawn & pret · all Pakistan delivery"></label>
+            <label>Your WhatsApp number<span class="hint">Orders arrive here</span><input name="whatsapp" inputmode="tel" placeholder="0300 1234567"></label>
+            <p class="err" data-err="whatsapp"></p>
+            <fieldset class="swatches">
+              <legend>Colour</legend>
+              <div id="swatches" class="sw-row"></div>
+            </fieldset>
+          </div>
+
+          <div class="group">
+            <h3><span class="num">2</span>Products &amp; prices</h3>
+            <div class="prod-head" aria-hidden="true"><span>Product</span><span>Price (Rs)</span><span></span></div>
+            <div id="products"></div>
+            <p class="err" data-err="products"></p>
+            <button type="button" class="btn ghost sm add" id="addProduct">+ Add product</button>
+            <label>What should the customer tell you? <span class="opt">optional</span><input name="notePrompt" maxlength="60" placeholder="Size aur colour"></label>
+          </div>
+
+          <div class="group">
+            <h3><span class="num">3</span>Delivery &amp; payment</h3>
+            <div class="two">
+              <label>Delivery charge (Rs)<input name="delivery" inputmode="numeric" placeholder="200"></label>
+              <label>Free delivery above (Rs)<span class="hint">0 = never</span><input name="freeAbove" inputmode="numeric" placeholder="5000"></label>
+            </div>
+            <p class="err" data-err="delivery"></p><p class="err" data-err="freeAbove"></p>
+            <p class="fixed-note">✓ Cash on delivery is always on.</p>
+            <label class="check"><input type="checkbox" name="advance"> Also accept advance payment</label>
+            <label id="advanceBox" hidden>Where should they send it?<span class="hint">Shown to the customer</span><textarea name="advanceText" rows="2" maxlength="160" placeholder="Easypaisa 0300 1234567 (Zara Ahmed)"></textarea></label>
+            <p class="err" data-err="advanceText"></p>
+          </div>
+        </form>
+      </section>
+
+      <aside class="side">
+        <section class="panel linkcard" aria-labelledby="link-h">
+          <h2 id="link-h">Your order link</h2>
+          <div id="linkMissing" class="missing">
+            <p>To make your link, fill in:</p>
+            <ul id="missingList"></ul>
+          </div>
+          <div id="linkReady" hidden>
+            <div class="linkbox"><input id="linkOut" readonly aria-label="Your order link"></div>
+            <div class="row">
+              <button type="button" class="btn" id="copyLink">Copy link</button>
+              <a class="btn ghost" id="openLink" target="_blank" rel="noopener">Open</a>
+              <a class="btn ghost" id="shareLink" target="_blank" rel="noopener">Share on WhatsApp</a>
+            </div>
+            <p class="small" id="copied" role="status"></p>
+            <details class="howto">
+              <summary>Instagram bio mein kaise lagayein?</summary>
+              <ol><li>Instagram → Profile → <b>Edit profile</b></li><li><b>Links</b> → <b>Add external link</b></li><li>Paste the link, add title "Order karein" → Save</li></ol>
+            </details>
+            <p class="small warn">Changed a price or product? Copy the new link and replace it in your bio. Old links keep the old prices.</p>
+          </div>
+        </section>
+
+        <section class="phone-wrap" aria-label="Live preview of what customers see">
+          <p class="phone-label">Customer ko yeh dikhega · live preview</p>
+          <div class="phone"><div class="phone-screen" id="preview"></div></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <p><b>Privacy:</b> your shop details are saved inside the link (after the #), which browsers don't send to any server. Customer details go only into the WhatsApp message the customer chooses to send. We store nothing.</p>
+      <p>Part of <a href="https://marslanabbas.github.io/sellersathi/">SellerSathi</a> free tools: <a href="https://marslanabbas.github.io/confirmkaro/">ConfirmKaro</a> (confirm COD orders) · <a href="https://marslanabbas.github.io/munafacheck/">MunafaCheck</a> (real profit per order).</p>
+    </footer>
+  </div>
+
+  <!-- Customer: the shop's order form (shown when the link has #s=...) -->
+  <main id="buyer" hidden></main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <datalist id="cities">
+    <option value="Karachi"><option value="Lahore"><option value="Islamabad"><option value="Rawalpindi"><option value="Faisalabad">
+    <option value="Multan"><option value="Peshawar"><option value="Quetta"><option value="Sialkot"><option value="Gujranwala">
+    <option value="Hyderabad"><option value="Bahawalpur"><option value="Sargodha"><option value="Sukkur"><option value="Abbottabad">
+    <option value="Mardan"><option value="Sahiwal"><option value="Rahim Yar Khan"><option value="Okara"><option value="Gujrat">
+  </datalist>
+
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
